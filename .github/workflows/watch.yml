@@ -1,0 +1,20 @@
+# Put this file in your repo at:  .github/workflows/watch.yml
+name: Dune IMAX ticket watcher
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # every 10 minutes (GitHub may delay runs a few minutes)
+  workflow_dispatch:          # adds a "Run workflow" button for manual tests
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Cinema City Flora
+        run: python3 watch_dune.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          WATCH_DATE: "2027-01-01"
+          CINEMA_ID: "1052"
